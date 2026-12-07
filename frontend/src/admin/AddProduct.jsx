@@ -1,3 +1,4 @@
+
 import React from "react";
 import axios from "axios";
 
@@ -5,7 +6,7 @@ function AddProduct() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log("onSubmit is working!");
+    console.log("Admin Add Product onSubmit is working!");
 
     const data = {
       productName: event.target.productName.value,
@@ -14,12 +15,28 @@ function AddProduct() {
       description: event.target.description.value
     };
 
-    const response = await axios.post(
-      "http://localhost:5000/user",
-      data
-    );
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/user",
+        data,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
 
-    console.log("Backend received:", response.data);
+      console.log("Backend received:", response.data);
+
+      alert("Product added successfully!");
+
+      event.target.reset();
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to add product");
+    }
   };
 
   return (
@@ -35,6 +52,7 @@ function AddProduct() {
               name="productName"
               className="form-control"
               placeholder="Enter product name"
+              required
             />
           </div>
 
@@ -45,6 +63,7 @@ function AddProduct() {
               name="price"
               className="form-control"
               placeholder="Enter price"
+              required
             />
           </div>
 
@@ -55,6 +74,7 @@ function AddProduct() {
               name="quantity"
               className="form-control"
               placeholder="Enter quantity"
+              required
             />
           </div>
 
@@ -64,6 +84,7 @@ function AddProduct() {
               name="description"
               className="form-control"
               placeholder="Enter description"
+              required
             />
           </div>
 

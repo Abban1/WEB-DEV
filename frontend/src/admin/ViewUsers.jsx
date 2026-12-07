@@ -6,14 +6,28 @@ function ViewUsers() {
   const [users, setUsers] = useState([]);
 
   const getUsers = async () => {
-    const response = await axios.get("http://localhost:5000/admin");
+    try {
+      const response = await axios.get(
+        "http://localhost:5000/admin",
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
 
-    setUsers(response.data);
+      setUsers(response.data);
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to load users");
+    }
   };
 
   useEffect(() => {
     getUsers();
-  }, [users]);
+  }, []);
 
   return (
     <div className="container mt-4">
@@ -29,16 +43,21 @@ function ViewUsers() {
         </thead>
 
         <tbody>
-          {users.map((user) => (
-            <tr key={user._id}>
-              <td>{user._id}</td>
-              <td>{user.username}</td>
-              <td>{user.email}</td>
-
-              <td>
+          {users.length > 0 ? (
+            users.map((user) => (
+              <tr key={user._id}>
+                <td>{user._id}</td>
+                <td>{user.username}</td>
+                <td>{user.email}</td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="3" className="text-center">
+                No users found
               </td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
     </div>

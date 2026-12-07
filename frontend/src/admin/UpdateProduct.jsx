@@ -1,3 +1,4 @@
+
 import React from "react";
 import axios from "axios";
 
@@ -5,21 +6,38 @@ function UpdateProduct() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log("onSubmit is working!");
+    console.log("Admin Update Product onSubmit is working!");
+
+    const productId = event.target.productId.value;
 
     const data = {
-      productId: event.target.productId.value,
       productName: event.target.productName.value,
       price: event.target.price.value,
       quantity: event.target.quantity.value
     };
 
-    const response = await axios.post(
-      "http://localhost:5000/user",
-      data
-    );
+    try {
+      const response = await axios.put(
+        "http://localhost:5000/user/" + productId,
+        data,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
 
-    console.log("Backend received:", response.data);
+      console.log("Backend received:", response.data);
+
+      alert("Product updated successfully!");
+
+      event.target.reset();
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to update product");
+    }
   };
 
   return (
@@ -31,10 +49,11 @@ function UpdateProduct() {
           <div className="mb-3">
             <label className="form-label">Product ID</label>
             <input
-              type="number"
+              type="text"
               name="productId"
               className="form-control"
-              placeholder="Enter product ID"
+              placeholder="Enter MongoDB Product ID"
+              required
             />
           </div>
 
@@ -45,6 +64,7 @@ function UpdateProduct() {
               name="productName"
               className="form-control"
               placeholder="Enter new product name"
+              required
             />
           </div>
 
@@ -55,6 +75,7 @@ function UpdateProduct() {
               name="price"
               className="form-control"
               placeholder="Enter new price"
+              required
             />
           </div>
 
@@ -65,6 +86,7 @@ function UpdateProduct() {
               name="quantity"
               className="form-control"
               placeholder="Enter new quantity"
+              required
             />
           </div>
 

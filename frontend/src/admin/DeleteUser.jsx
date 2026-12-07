@@ -1,3 +1,4 @@
+
 import React from "react";
 import axios from "axios";
 
@@ -5,18 +6,31 @@ function DeleteUser() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log("onSubmit is working!");
+    console.log("Admin Delete User onSubmit is working!");
 
-    const data = {
-      userId: event.target.userId.value
-    };
+    const userId = event.target.userId.value;
 
-    const response = await axios.post(
-      "http://localhost:5000/admin",
-      data
-    );
+    try {
+      const response = await axios.delete(
+        "http://localhost:5000/admin/" + userId,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
 
-    console.log("Backend received:", response.data);
+      console.log("Backend received:", response.data);
+
+      alert("User deleted successfully!");
+
+      event.target.reset();
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to delete user");
+    }
   };
 
   return (
@@ -28,10 +42,11 @@ function DeleteUser() {
           <div className="mb-3">
             <label className="form-label">User ID</label>
             <input
-              type="number"
+              type="text"
               name="userId"
               className="form-control"
-              placeholder="Enter user ID"
+              placeholder="Enter MongoDB User ID"
+              required
             />
           </div>
 

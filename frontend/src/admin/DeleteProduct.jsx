@@ -6,15 +6,31 @@ function DeleteProduct() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log("onSubmit is working!");
+    console.log("Admin Delete Product onSubmit is working!");
 
     const productId = event.target.productId.value;
 
-    const response = await axios.delete(
-      "http://localhost:5000/user/" + productId
-    );
+    try {
+      const response = await axios.delete(
+        "http://localhost:5000/user/" + productId,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
 
-    console.log("Backend received:", response.data);
+      console.log("Backend received:", response.data);
+
+      alert("Product deleted successfully!");
+
+      event.target.reset();
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to delete product");
+    }
   };
 
   return (
@@ -30,7 +46,7 @@ function DeleteProduct() {
               type="text"
               name="productId"
               className="form-control"
-              placeholder="Enter Product ID"
+              placeholder="Enter MongoDB Product ID"
               required
             />
           </div>

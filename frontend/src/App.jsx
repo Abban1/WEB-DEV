@@ -1,4 +1,8 @@
+
 import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router-dom";
+
+import Auth from "./Auth.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
 
 // Admin Components
 import AddProduct from "./admin/AddProduct.jsx";
@@ -89,142 +93,165 @@ function UserLayout({ children }) {
   );
 }
 
-function Home() {
-  return (
-    <div className="container mt-5">
-      <div className="card shadow-sm">
-        <div className="card-body text-center p-5">
-          <h1>Product Management System</h1>
-          <p className="text-muted">Select a dashboard to continue.</p>
-
-          <Link to="/admin" className="btn btn-primary me-2">
-            Admin Dashboard
-          </Link>
-
-          <Link to="/user" className="btn btn-success">
-            User Dashboard
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Home */}
-        <Route path="/" element={<Home />} />
+
+        {/* Login and Signup */}
+        <Route path="/" element={<Auth />} />
 
         {/* Admin Routes */}
+
         <Route
           path="/admin"
-          element={<Navigate to="/admin/add-product" replace />}
+          element={
+            <ProtectedRoute role="admin">
+              <Navigate to="/admin/add-product" replace />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/admin/add-product"
           element={
-            <AdminLayout>
-              <AddProduct />
-            </AdminLayout>
+            <ProtectedRoute role="admin">
+              <AdminLayout>
+                <AddProduct />
+              </AdminLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/admin/view-products"
           element={
-            <AdminLayout>
-              <ViewProducts />
-            </AdminLayout>
+            <ProtectedRoute role="admin">
+              <AdminLayout>
+                <ViewProducts />
+              </AdminLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/admin/update-product"
           element={
-            <AdminLayout>
-              <UpdateProduct />
-            </AdminLayout>
+            <ProtectedRoute role="admin">
+              <AdminLayout>
+                <UpdateProduct />
+              </AdminLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/admin/delete-product"
           element={
-            <AdminLayout>
-              <DeleteProduct />
-            </AdminLayout>
+            <ProtectedRoute role="admin">
+              <AdminLayout>
+                <DeleteProduct />
+              </AdminLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/admin/add-user"
           element={
-            <AdminLayout>
-              <AddUser />
-            </AdminLayout>
+            <ProtectedRoute role="admin">
+              <AdminLayout>
+                <AddUser />
+              </AdminLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/admin/view-users"
           element={
-            <AdminLayout>
-              <ViewUsers />
-            </AdminLayout>
+            <ProtectedRoute role="admin">
+              <AdminLayout>
+                <ViewUsers />
+              </AdminLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/admin/update-user"
           element={
-            <AdminLayout>
-              <UpdateUser />
-            </AdminLayout>
+            <ProtectedRoute role="admin">
+              <AdminLayout>
+                <UpdateUser />
+              </AdminLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/admin/delete-user"
           element={
-            <AdminLayout>
-              <DeleteUser />
-            </AdminLayout>
+            <ProtectedRoute role="admin">
+              <AdminLayout>
+                <DeleteUser />
+              </AdminLayout>
+            </ProtectedRoute>
           }
         />
 
         {/* User Routes */}
+
         <Route
           path="/user"
-          element={<Navigate to="/user/view-products" replace />}
+          element={
+            <ProtectedRoute role="user">
+              <Navigate to="/user/view-products" replace />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/user/add-product"
           element={
-            <UserLayout>
-              <UserAddProduct />
-            </UserLayout>
+            <ProtectedRoute role="user">
+              <UserLayout>
+                <UserAddProduct />
+              </UserLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/user/view-products"
           element={
-            <UserLayout>
-              <UserViewProducts />
-            </UserLayout>
+            <ProtectedRoute role="user">
+              <UserLayout>
+                <UserViewProducts />
+              </UserLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/user/update-product"
           element={
-            <UserLayout>
-              <UserUpdateProduct />
-            </UserLayout>
+            <ProtectedRoute role="user">
+              <UserLayout>
+                <UserUpdateProduct />
+              </UserLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
           path="/user/delete-product"
           element={
-            <UserLayout>
-              <UserDeleteProduct />
-            </UserLayout>
+            <ProtectedRoute role="user">
+              <UserLayout>
+                <UserDeleteProduct />
+              </UserLayout>
+            </ProtectedRoute>
           }
         />
 
@@ -238,6 +265,7 @@ function App() {
             </div>
           }
         />
+
       </Routes>
     </BrowserRouter>
   );

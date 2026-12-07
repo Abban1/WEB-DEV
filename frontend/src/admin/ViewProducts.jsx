@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -5,13 +6,28 @@ function ViewProducts() {
   const [products, setProducts] = useState([]);
 
   const getProducts = async () => {
-    const response = await axios.get("http://localhost:5000/user");
-    setProducts(response.data);
+    try {
+      const response = await axios.get(
+        "http://localhost:5000/user",
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
+
+      setProducts(response.data);
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to load products");
+    }
   };
 
   useEffect(() => {
     getProducts();
-  }, [products]);
+  }, []);
 
   return (
     <div className="container mt-4">
@@ -28,17 +44,22 @@ function ViewProducts() {
         </thead>
 
         <tbody>
-          {products.map((product) => (
-            <tr key={product._id}>
-              <td>{product._id}</td>
-              <td>{product.productName}</td>
-              <td>{product.price}</td>
-              <td>{product.quantity}</td>
-              <td>
-
+          {products.length > 0 ? (
+            products.map((product) => (
+              <tr key={product._id}>
+                <td>{product._id}</td>
+                <td>{product.productName}</td>
+                <td>{product.price}</td>
+                <td>{product.quantity}</td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="4" className="text-center">
+                No products found
               </td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
     </div>

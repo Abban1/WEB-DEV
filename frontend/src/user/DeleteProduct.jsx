@@ -1,3 +1,4 @@
+
 import React from "react";
 import axios from "axios";
 
@@ -7,16 +8,29 @@ function DeleteProduct() {
 
     console.log("User Delete Product onSubmit is working!");
 
-    const data = {
-      productId: event.target.productId.value
-    };
+    const productId = event.target.productId.value;
 
-    const response = await axios.post(
-      "http://localhost:5000/user",
-      data
-    );
+    try {
+      const response = await axios.delete(
+        `http://localhost:5000/user/${productId}`,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
 
-    console.log("Backend received:", response.data);
+      console.log("Backend received:", response.data);
+
+      alert("Product deleted successfully!");
+
+      event.target.reset();
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to delete product");
+    }
   };
 
   return (
@@ -28,10 +42,11 @@ function DeleteProduct() {
           <div className="mb-3">
             <label className="form-label">Product ID</label>
             <input
-              type="number"
+              type="text"
               name="productId"
               className="form-control"
-              placeholder="Enter product ID"
+              placeholder="Enter MongoDB Product ID"
+              required
             />
           </div>
 

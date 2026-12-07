@@ -1,3 +1,4 @@
+
 import React from "react";
 import axios from "axios";
 
@@ -5,20 +6,37 @@ function UpdateUser() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log("onSubmit is working!");
+    console.log("Admin Update User onSubmit is working!");
+
+    const userId = event.target.userId.value;
 
     const data = {
-      userId: event.target.userId.value,
       username: event.target.username.value,
       email: event.target.email.value
     };
 
-    const response = await axios.post(
-      "http://localhost:5000/admin",
-      data
-    );
+    try {
+      const response = await axios.put(
+        "http://localhost:5000/admin/" + userId,
+        data,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
 
-    console.log("Backend received:", response.data);
+      console.log("Backend received:", response.data);
+
+      alert("User updated successfully!");
+
+      event.target.reset();
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to update user");
+    }
   };
 
   return (
@@ -33,7 +51,8 @@ function UpdateUser() {
               type="text"
               name="userId"
               className="form-control"
-              placeholder="Enter user ID"
+              placeholder="Enter MongoDB User ID"
+              required
             />
           </div>
 
@@ -44,6 +63,7 @@ function UpdateUser() {
               name="username"
               className="form-control"
               placeholder="Enter new username"
+              required
             />
           </div>
 
@@ -54,6 +74,7 @@ function UpdateUser() {
               name="email"
               className="form-control"
               placeholder="Enter new email"
+              required
             />
           </div>
 

@@ -1,3 +1,4 @@
+
 import React from "react";
 import axios from "axios";
 
@@ -5,7 +6,7 @@ function AddUser() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log("onSubmit is working!");
+    console.log("Admin Add User onSubmit is working!");
 
     const data = {
       username: event.target.username.value,
@@ -13,12 +14,28 @@ function AddUser() {
       password: event.target.password.value
     };
 
-    const response = await axios.post(
-      "http://localhost:5000/admin",
-      data
-    );
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/admin",
+        data,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      );
 
-    console.log("Backend received:", response.data);
+      console.log("Backend received:", response.data);
+
+      alert("User added successfully!");
+
+      event.target.reset();
+
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to add user");
+    }
   };
 
   return (
@@ -34,6 +51,7 @@ function AddUser() {
               name="username"
               className="form-control"
               placeholder="Enter username"
+              required
             />
           </div>
 
@@ -44,6 +62,7 @@ function AddUser() {
               name="email"
               className="form-control"
               placeholder="Enter email"
+              required
             />
           </div>
 
@@ -54,6 +73,7 @@ function AddUser() {
               name="password"
               className="form-control"
               placeholder="Enter password"
+              required
             />
           </div>
 
